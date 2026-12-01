@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Run `npm run lint` and `npm run typecheck` before release. `npm run build` creates the OpenNext Cloudflare Worker output in `.open-next`; use `npm run build:next` only when you need a standard Next.js build. Use `npm run preview:cf` to test the Worker locally.
+Run `npm run lint`, `npm run typecheck`, and `npm run build` before release. `npm run build:cf` creates the OpenNext Cloudflare Worker output in `.open-next`. Use `npm run preview:cf` to test the Worker locally.
 
 ## Release content
 
@@ -19,7 +19,7 @@ Add only confirmed release information to `lib/releases.ts`. The structure suppo
 
 This is a separate Worker named `kaxxy-naero-music`; it must not replace the existing `darakutech` Worker.
 
-1. Set the Cloudflare build command to `npm run build` (or `npm run build:cf`) and the deploy command to `npx wrangler deploy`. The build command must run OpenNext so it creates `.open-next/worker.js` and `.open-next/assets` before Wrangler deploys.
+1. Set the Cloudflare build command to `npm run build:cf` and the deploy command to `npx wrangler deploy`. The build command must run OpenNext so it creates `.open-next/worker.js` and `.open-next/assets` before Wrangler deploys. Keep Cloudflare's build command separate from `npm run build`, since OpenNext invokes the latter internally.
 2. From this directory, authenticate with `npx wrangler login` if needed, then run `npm run deploy:cf` to build and publish the Worker.
 3. In Cloudflare Dashboard, open **Workers & Pages → kaxxy-naero-music → Settings → Domains & Routes**, then add the custom domain `music.darakutech.name.ng`.
 4. If the `darakutech.name.ng` zone is active in the same Cloudflare account, Cloudflare creates/manages the proxied DNS record. If it is not, add the DNS record Cloudflare provides at the authoritative DNS host and complete the verification flow.
