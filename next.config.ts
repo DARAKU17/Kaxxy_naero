@@ -1,9 +1,7 @@
-import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "i.scdn.co", pathname: "/image/**" }],
-  },
-};
+initOpenNextCloudflareForDev();
+
+const nextConfig = {};
 
 export default nextConfig;

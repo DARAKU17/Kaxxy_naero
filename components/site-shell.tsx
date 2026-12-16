@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "/discography", label: "Music", icon: "music" },
+  { href: "/upcoming", label: "Upcoming", icon: "upcoming" },
   { href: "/about", label: "About", icon: "about" },
   { href: "/licensing", label: "Licensing & Credits", icon: "licensing" },
   { href: "/contact", label: "Contact", icon: "contact" },
@@ -14,6 +15,8 @@ function SidebarIcon({ name }: { name: (typeof links)[number]["icon"] }) {
   switch (name) {
     case "music":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...shared}><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>;
+    case "upcoming":
+      return <svg viewBox="0 0 24 24" aria-hidden="true" {...shared}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18M8 15h3M14 15h2" /></svg>;
     case "about":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...shared}><circle cx="12" cy="8" r="3.25" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /><circle cx="12" cy="12" r="10" /></svg>;
     case "licensing":
@@ -52,7 +55,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div>
         <Link className="wordmark" href="/">Kaxxy_naero<span className="wordmark-mark">.</span></Link>
-        <p>Independent artist. A DarakuTech project.</p>
+        <p>Independent artist and producer.</p>
       </div>
       <div className="footer-links">
         <a href={`mailto:${site.email}`}>{site.email}</a>

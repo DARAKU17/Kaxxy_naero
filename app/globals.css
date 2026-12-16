@@ -185,3 +185,29 @@ h1,h2,h3,p { margin-top:0; } h1,h2,h3 { letter-spacing:-.065em; } h1 { max-width
   .about-story { grid-template-columns:1fr; gap:4rem; }
   .about-imprint { position:static; max-width:420px; margin-left:1.5rem; }
 }
+.release-section-links { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; justify-content:flex-end; }
+.upcoming-page .page-intro { margin-bottom:4rem; }
+.upcoming-period { color:var(--red-bright); }
+.upcoming-empty { display:grid; max-width:1040px; grid-template-columns:auto 1fr auto; gap:clamp(1.5rem, 5vw, 5rem); align-items:center; padding:clamp(1.5rem, 4vw, 3.5rem); border:1px solid #3a2020; background:linear-gradient(110deg, #111, #080808 70%); }
+.upcoming-empty-mark { color:var(--red-bright); font-size:clamp(2.5rem, 6vw, 5rem); }
+.upcoming-empty h2 { max-width:550px; margin-bottom:.8rem; font-family:Georgia, "Times New Roman", serif; font-size:clamp(1.8rem, 4vw, 3.2rem); font-weight:400; line-height:1; }
+.upcoming-empty > div > p:last-child { max-width:480px; margin:0; color:#999; font-size:.9rem; line-height:1.65; }
+.upcoming-empty .eyebrow { margin-bottom:.8rem; }
+.upcoming-empty .text-link { color:var(--red-bright); }
+.upcoming-list { display:grid; gap:1.5rem; }
+.upcoming-release { display:grid; max-width:1100px; grid-template-columns:minmax(220px, .7fr) 1fr; gap:clamp(1.5rem, 5vw, 5rem); align-items:center; padding:clamp(1rem, 2.5vw, 2rem); border:1px solid #3a2020; background:var(--surface); }
+.upcoming-art { position:relative; display:grid; min-height:260px; aspect-ratio:1; place-items:center; overflow:hidden; border:1px solid var(--line); background:#090909; color:#777; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+.upcoming-art img { object-fit:cover; }
+.upcoming-copy h2 { margin-bottom:.8rem; font-size:clamp(2rem, 5vw, 4.5rem); line-height:.95; }
+.upcoming-artists,.upcoming-description { color:#aaa; line-height:1.65; }
+.upcoming-description { max-width:580px; }
+.upcoming-presave { gap:.7rem; margin-top:1.2rem; }
+.upcoming-link-pending { margin:1.2rem 0 0; color:#777; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+.upcoming-sync-message { max-width:1100px; margin:0 0 1.5rem; padding:.8rem 1rem; border-left:2px solid var(--red); background:#111; color:#bbb; font-size:.78rem; line-height:1.5; }
+@media (max-width:760px) {
+  .release-section-links { justify-content:flex-start; gap:1rem; }
+  .upcoming-empty { grid-template-columns:auto 1fr; gap:1rem; }
+  .upcoming-empty .text-link { grid-column:2; }
+  .upcoming-release { grid-template-columns:1fr; }
+  .upcoming-art { min-height:0; }
+}

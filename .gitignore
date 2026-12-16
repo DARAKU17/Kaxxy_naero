@@ -4,3 +4,4 @@ node_modules/
 .wrangler/
 *.tsbuildinfo
 .env*
+/.dev.vars

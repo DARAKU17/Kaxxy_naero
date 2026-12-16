@@ -19,9 +19,9 @@ export default function Home() {
       <section className="hero">
         <div className="hero-layout">
           <div className="hero-copy">
-            <p className="eyebrow">Independent artist <span>·</span> DarakuTech</p>
+            <p className="eyebrow">Independent artist and producer <span>·</span> DarakuShitaKami</p>
             <h1>Music made<br />from the<br /><em>inside out.</em></h1>
-            <p className="hero-intro">Kaxxy_naero is the music project of Kazahyet Astro Bitrus — a private space for sound, feeling, and personal expression.</p>
+            <p className="hero-intro"> A private space for sound, feeling, and personal expression.</p>
             <div className="hero-actions"><Link className="button button-primary" href="/discography">Explore music <span aria-hidden="true">↗</span></Link><Link className="button" href="/about">About the artist</Link></div>
             <p className="hero-note"><span className="hero-note-mark" aria-hidden="true">✳</span> No neat category. Just feeling.</p>
           </div>
@@ -42,7 +42,7 @@ export default function Home() {
       </section>
 
       <section className="section featured-section">
-        <div className="section-heading"><div><p className="eyebrow">Featured music</p><h2>Selected releases.</h2></div><Link className="text-link" href="/discography">View all releases →</Link></div>
+        <div className="section-heading"><div><p className="eyebrow">Featured music</p><h2>Selected releases.</h2></div><div className="release-section-links"><Link className="text-link" href="/upcoming">Upcoming releases →</Link><Link className="text-link" href="/discography">View all releases →</Link></div></div>
         <div className="release-grid">{featuredReleases.map((release) => <ReleaseCard key={release.slug} release={release} />)}</div>
       </section>
 
