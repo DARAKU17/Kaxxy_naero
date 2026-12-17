@@ -1,16 +1,9 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
-interface ArtworkObject {
-  body?: ReadableStream<Uint8Array>;
-  httpEtag: string;
-  httpMetadata?: { contentType?: string; cacheControl?: string };
-}
-
 interface ArtworkBucket {
-  get(key: string): Promise<ArtworkObject | null>;
+  get(key: string, type: "arrayBuffer"): Promise<ArrayBuffer | null>;
 }
 
 type ArtworkEnv = { UPCOMING_ARTWORKS?: ArtworkBucket };
@@ -28,14 +21,13 @@ export async function GET(
   try {
     const context = await getCloudflareContext({ async: true });
     const env = context.env as unknown as ArtworkEnv;
-    const artwork = await env.UPCOMING_ARTWORKS?.get(key);
-    if (!artwork?.body) return new Response("Not found", { status: 404 });
+    const artwork = await env.UPCOMING_ARTWORKS?.get(key, "arrayBuffer");
+    if (!artwork) return new Response("Not found", { status: 404 });
 
-    return new Response(artwork.body, {
+    return new Response(artwork, {
       headers: {
-        "Content-Type": artwork.httpMetadata?.contentType ?? "image/webp",
-        "Cache-Control": artwork.httpMetadata?.cacheControl ?? "public, max-age=31536000, immutable",
-        ETag: artwork.httpEtag,
+        "Content-Type": "image/webp",
+        "Cache-Control": "public, max-age=31536000, immutable",
         "X-Content-Type-Options": "nosniff",
       },
     });

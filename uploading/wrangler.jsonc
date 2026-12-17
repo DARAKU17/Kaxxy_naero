@@ -4,6 +4,12 @@
   "name": "kaxxy-naero-release-uploader",
   "compatibility_date": "2026-11-28",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [
+    {
+      "pattern": "uploading.kaxxynaero.darakutech.name.ng",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

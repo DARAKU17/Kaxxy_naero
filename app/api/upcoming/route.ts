@@ -1,7 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { upcomingReleases, type ReleaseArtwork, type UpcomingRelease } from "@/lib/releases";
 
-export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
 type ReleaseRow = {
@@ -34,7 +33,7 @@ type ReleaseRuntimeEnv = {
 };
 
 interface ArtworkBucket {
-  put(key: string, value: ArrayBuffer, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;
+  put(key: string, value: ArrayBuffer): Promise<void>;
   delete(key: string): Promise<void>;
 }
 
@@ -220,9 +219,7 @@ export async function POST(request: Request) {
         String.fromCharCode(...signature.slice(8, 12)) === "WEBP";
       if (!isWebp) return json(request, { error: "artwork_must_be_webp" }, 400, allowedOrigin);
 
-      await env.UPCOMING_ARTWORKS.put(artworkKey, artworkBytes, {
-        httpMetadata: { contentType: "image/webp", cacheControl: "public, max-age=31536000, immutable" },
-      });
+      await env.UPCOMING_ARTWORKS.put(artworkKey, artworkBytes);
     }
 
     let result: { success: boolean };

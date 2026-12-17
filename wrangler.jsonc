@@ -4,15 +4,29 @@
   "name": "kaxxy-naero",
   "compatibility_date": "2026-11-28",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [
+    {
+      "pattern": "kaxxynaero.darakutech.name.ng",
+      "custom_domain": true
+    }
+  ],
   "vars": {
     "UPLOADING_ORIGIN": "https://uploading.kaxxynaero.darakutech.name.ng"
   },
-  "r2_buckets": [
+  "d1_databases": [
+    {
+      "binding": "RELEASES_DB",
+      "database_name": "kaxxy-upcoming-releases",
+      "database_id": "641eb915-f821-44b5-bb8e-9016f3ed4c85",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
     {
       "binding": "UPCOMING_ARTWORKS",
-      "bucket_name": "kaxxy-upcoming-artwork"
+      "id": "94376a03d6ab45cb9555c75c8d61ac87"
     }
-  },
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
